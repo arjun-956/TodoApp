@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+
+
+{%block main_block%}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="row mt-5">
+            <div class="col-3"></div>
+            <div class="col-6">
+                <form action="" method="post" class="border border-dark shadow p-4 rounded">
+
+                    <h3 class="text-center fw-bold">Todo edit</h3>
+                    {%csrf_token%}
+                    
+                    {{form}}
+
+                    <button type="submit" class="btn btn-success form-control mb-2">Add</button>
+                </form>
+
+            </div>
+            <div class="col-3"></div>
+        </div>
+
+     
+    </div>
+</div>
+  
+
+
+{%endblock%}

@@ -1,0 +1,43 @@
+{%extends 'base.html'%}
+
+{%block main_block%}
+   <div class="container">
+        <div class="row">
+            <div class="col-2"></div>
+            <div class="col-8">
+
+                <h1 class="text-center"><strong>Todo List</strong></h1>
+                <table class="table table-dark table-striped mt-5">
+
+                    <tr>
+                        <th>task</th>
+                        <th>created date</th>
+                        <th>status</th>
+                        <th>edit</th>
+                        <th>delete</th>
+                    </tr>
+
+                    {%for w in works%}
+
+                    <tr>
+                        <td>{{w.title}}</td>
+                        <td>{{w.created_date}}</td>
+                        <td>{{w.status}}</td>
+                        <td>
+                            <a href="{%url 'todo-edit' w.id%}" class="btn btn-outline-warning">edit</a>
+                        </td>
+                        <td>
+                            <a href="{%url 'todo-delete' w.id%}" class="btn btn-outline-danger">remove</a>
+                        </td>
+                    </tr>
+
+                    {%endfor%}
+
+                </table>
+
+            </div>
+            <div class="col-2"></div>
+        </div>
+    </div>
+
+{%endblock%}
